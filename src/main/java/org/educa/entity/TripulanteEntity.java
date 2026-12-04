@@ -1,18 +1,39 @@
 package org.educa.entity;
 
+import jakarta.persistence.*;
+import java.io.Serial;
+import java.io.Serializable;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+@Entity
+@Table(name = "tripulacion")
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class TripulanteEntity {
+public class TripulanteEntity implements Serializable {
 
-    private Integer idEmpleado;
-    private String licencia;
-    private String nombre;
-    private String primerApellido;
-    private String segundoApellido;
-    private RolTripulante rol;
+  @Serial private static final long serialVersionUID = 1L;
+
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  @Column(name = "id_empleado")
+  private Integer idEmpleado;
+
+  @Column(name = "licencia")
+  private String licencia;
+
+  @Column(name = "nombre")
+  private String nombre;
+
+  @Column(name = "p_apellido")
+  private String primerApellido;
+
+  @Column(name = "s_apellido")
+  private String segundoApellido;
+
+  @Enumerated(EnumType.STRING)
+  @Column(name = "rol")
+  private RolTripulante rol;
 }
