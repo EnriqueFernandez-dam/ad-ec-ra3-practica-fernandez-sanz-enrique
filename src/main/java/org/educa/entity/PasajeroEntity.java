@@ -1,26 +1,58 @@
 package org.educa.entity;
 
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
-
+import jakarta.persistence.*;
+import java.io.Serial;
+import java.io.Serializable;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.NoArgsConstructor;
+import lombok.ToString;
 
+@Entity
+@Table(name = "pasajeros")
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class PasajeroEntity {
+public class PasajeroEntity implements Serializable {
 
-    private Integer idPasajero;
-    private ReservaEntity reserva;
-    private String dni;
-    private String nombre;
-    private String primerApellido;
-    private String segundoApellido;
-    private String email;
-    private String telefono;
-    private LocalDate fecNac;
-    private List<BilleteEntity> billetes = new ArrayList<>();
+  @Serial private static final long serialVersionUID = 1L;
+
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  @Column(name = "id_pasajero")
+  private Integer idPasajero;
+
+  @ManyToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "id_reserva")
+  private ReservaEntity reserva;
+
+  @Column(name = "dni")
+  private String dni;
+
+  @Column(name = "nombre")
+  private String nombre;
+
+  @Column(name = "p_apellido")
+  private String primerApellido;
+
+  @Column(name = "s_apellido")
+  private String segundoApellido;
+
+  @Column(name = "email")
+  private String email;
+
+  @Column(name = "telefono")
+  private String telefono;
+
+  @Column(name = "fec_nac")
+  private LocalDate fecNac;
+
+  @ToString.Exclude
+  @EqualsAndHashCode.Exclude
+  @OneToMany(mappedBy = "pasajero", cascade = CascadeType.ALL)
+  private List<BilleteEntity> billetes = new ArrayList<>();
 }
