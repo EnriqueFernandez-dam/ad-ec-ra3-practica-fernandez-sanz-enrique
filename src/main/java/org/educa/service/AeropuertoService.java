@@ -1,12 +1,20 @@
 package org.educa.service;
 
-import org.educa.entity.AeropuertoEntity;
-
 import java.util.List;
+import org.educa.dao.AeropuertoDAO;
+import org.educa.dao.AeropuertoDAOImpl;
+import org.educa.entity.AeropuertoEntity;
 
 public class AeropuertoService {
 
-    public List<AeropuertoEntity> findAll() {
-        return null;
-    }
+  private final AeropuertoDAO aeropuertoDAO = new AeropuertoDAOImpl();
+
+  /**
+   * Returns every airport in the system, ordered by identifier.
+   *
+   * @return the list of airports
+   */
+  public List<AeropuertoEntity> findAll() {
+    return aeropuertoDAO.findAll();
+  }
 }
